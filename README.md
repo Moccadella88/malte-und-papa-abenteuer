@@ -4,6 +4,15 @@ Point-and-Click-Adventure für Browser und Handy, auf Deutsch (Standard) und Eng
 
 **Welt 1: Urlaub auf Mallorca.** Zehn Kapitel vom Kofferpacken bis zum Rückflug.
 
+## Demo und Spielversion
+
+| Zweig | Bedeutung |
+|---|---|
+| `demo` | Demoversion. Hier landen alle Änderungen zuerst. |
+| `main` | Spielversion. Wird nur aktualisiert, wenn der Besitzer die Live-Schaltung freigibt. |
+
+Live schalten heißt: `demo` in `main` übernehmen. GitHub Pages liefert `main` aus. Die Versionsnummer steht in `start.js` (`NUMMER`).
+
 ## Aufbau
 
 - `geschichte.js`: Grundlagen, Liste der Welten (`STORYS`), Helfer, Standardantworten
