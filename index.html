@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Malte und Papa</title>
+<meta name="description" content="Point-and-Click-Adventure für Kinder auf Deutsch und Englisch. Malte und Papa machen Urlaub auf Mallorca: Koffer packen, Bahn, Flughafen, Strand, Delfine und Paella.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="stil.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0c2136"></head><body>
+<svg id="farben" width="0" height="0" aria-hidden="true"><defs></defs></svg>
+<main id="spiel">
+ <section id="view" aria-label="Spielszene">
+  <svg id="hinten" viewBox="0 0 960 400" aria-hidden="true"><g id="bg"></g></svg>
+  <svg id="szene" viewBox="0 0 960 400" aria-hidden="true"><g id="figuren"></g></svg>
+  <div id="marken" aria-hidden="true"></div>
+  <p id="rede" aria-live="polite" hidden></p>
+  <div id="blende"></div>
+  <button id="li" class="rand" aria-label="Nach links schauen" hidden><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button id="re" class="rand" aria-label="Nach rechts schauen" hidden><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <nav id="leiste">
+   <button id="b-tipp" data-de="Tipp">Tipp</button><button id="b-zeigen" aria-pressed="false" data-de="Zeigen">Zeigen</button>
+   <button id="b-ton" class="ic" aria-pressed="true" aria-label="Ton"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="welle" d="M17 8q3 4 0 8M20 5q5 7 0 14"/><path class="aus" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+   <button class="ic vb" data-lab="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+   <button id="b-menue" class="ic" data-lab="Menü" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </nav>
+  <button id="skip" hidden data-de="Szene überspringen">Szene überspringen</button>
+  <div id="karte" hidden></div>
+ </section>
+ <section id="tafel" aria-label="Steuerung">
+  <p id="satz"></p>
+  <div id="verben" role="group" aria-label="Verben"></div>
+  <div id="inv" role="group" aria-label="Inventar"></div>
+  <div id="wahl" role="group" aria-label="Antworten"></div>
+ </section>
+</main>
+<section id="titel">
+ <div id="titelbild" aria-hidden="true"></div>
+ <div id="titeltext"><h1 data-de="Malte und Papa">Malte und Papa</h1><p id="welt" data-de="Urlaub auf Mallorca">Urlaub auf Mallorca</p>
+ <div class="knoepfe"><button id="weiter" hidden data-de="Weiterspielen">Weiterspielen</button><button id="neu" data-de="Neues Spiel">Neues Spiel</button><button id="kapbtn" data-de="Kapitel wählen">Kapitel wählen</button></div>
+ <div id="kap" class="kap" hidden></div>
+ <div class="spr" role="group" aria-label="Sprache / Language"><button data-l="de">Deutsch</button><button data-l="en">English</button></div>
+ <p id="version"></p><p id="farbtipp" data-de="Farben seltsam? Schalte im Samsung-Browser den Dark Mode für Webseiten aus: Menü, Einstellungen, Dark Mode." hidden>Farben seltsam? Schalte im Samsung-Browser den Dark Mode für Webseiten aus: Menü, Einstellungen, Dark Mode.</p></div>
+</section>
+<div id="hilfe" class="dlg" role="dialog" aria-label="Tipp" hidden><div><h2 id="ziel"></h2><p id="tipptext" hidden></p><button id="mehr" data-de="Lösung verraten">Lösung verraten</button><button data-zu data-de="Selber knobeln">Selber knobeln</button></div></div>
+<div id="menue" class="dlg" role="dialog" aria-label="Menü" hidden><div><h2 data-de="Pause">Pause</h2>
+ <p data-de="Tippe direkt auf Dinge und Personen oder wähle zuerst ein Verb. Gegenstände: antippen, dann das Ziel antippen. In der Szene kannst du seitlich wischen, ein Tipp auf den Text blättert weiter.">Tippe direkt auf Dinge und Personen oder wähle zuerst ein Verb. Gegenstände: antippen, dann das Ziel antippen. In der Szene kannst du seitlich wischen, ein Tipp auf den Text blättert weiter.</p>
+ <button data-zu data-de="Weiterspielen">Weiterspielen</button><div class="spr" role="group" aria-label="Sprache / Language"><button data-l="de">Deutsch</button><button data-l="en">English</button></div><button id="zumtitel" data-de="Zum Titelbild">Zum Titelbild</button><h3 data-de="Kapitel wählen">Kapitel wählen</h3><div id="kapitel2" class="kap"></div></div></div>
+<div id="keinvoll" class="dlg" role="dialog" aria-label="Vollbild" hidden><div><h2 data-de="Vollbild geht hier nicht">Vollbild geht hier nicht</h2><p data-de="KEINVOLL"></p><button data-zu data-de="Alles klar">Alles klar</button></div></div>
+<section id="abspann" hidden><div><h2 data-de="Ende der ersten Welt">Ende der ersten Welt</h2><p data-de="Malte und Papa kommen wieder. Der Wintermantel bleibt zu Hause.">Malte und Papa kommen wieder. Der Wintermantel bleibt zu Hause.</p><p data-de="In diesem Spiel kamen eine Packung Butterkekse, ein Apfel und Papas Spanisch zu Schaden. Zoe, der Ziege, geht es prächtig.">In diesem Spiel kamen eine Packung Butterkekse, ein Apfel und Papas Spanisch zu Schaden. Zoe, der Ziege, geht es prächtig.</p><p data-de="Aura-Endstand: Malte unendlich, Papa minus siebentausend, aber mit Herz.">Aura-Endstand: Malte unendlich, Papa minus siebentausend, aber mit Herz.</p><button id="nochmal" data-de="Zum Titelbild">Zum Titelbild</button></div></section>
+<script src="sprache.js"></script><script src="zeichnung.js"></script><script src="figuren.js"></script><script src="gegenstaende.js"></script><script src="kulissen.js"></script><script src="engine.js"></script><script src="geschichte.js"></script><script src="mallorca1.js"></script><script src="mallorca2.js"></script><script src="start.js"></script>
+</body></html>

@@ -1,0 +1,86 @@
+@font-face{font-family:Grandstander;font-weight:600;font-display:swap;src:url(schrift/grandstander-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(schrift/grandstander-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Titan One";font-weight:400;font-display:swap;src:url(schrift/titan-one-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+/* Die Seite ist von Haus aus dunkel: Browser mit erzwungenem Dunkelmodus (Samsung) sollen nichts umfärben */
+:root{color-scheme:dark;background:#0c2136}
+@media(prefers-color-scheme:dark){:root,body{color-scheme:dark;background:#0c2136;color:#fff3dc}}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:dark;background:#0c2136;color:#fff3dc;font:600 16px/1.35 Grandstander,"Comic Sans MS",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:9px}
+button:focus-visible{outline:3px solid #7fe3ff;outline-offset:2px}
+h1,h2,h3{font-family:"Titan One",Grandstander,sans-serif;font-weight:400;margin:0;line-height:1.05}
+#spiel{height:100%;display:flex;flex-direction:column;align-items:center}
+#view{position:relative;overflow:hidden;flex:none;touch-action:none;background:#123048;--fs:20px}
+#szene,#hinten{display:block;position:absolute;left:0;top:0;will-change:transform;overflow:visible}
+#marken{position:absolute;inset:0;pointer-events:none}
+#marken span{position:absolute;transform:translate(-50%,-50%);background:#fff3dc;color:#0c2136;font-size:13px;line-height:1.1;padding:4px 7px;border-radius:6px;max-width:112px;text-align:center}
+#rede{position:absolute;left:0;top:0;margin:0;max-width:min(430px,88%);width:max-content;text-align:center;font-size:var(--fs);font-weight:800;line-height:1.16;pointer-events:none;z-index:3;text-wrap:balance;
+ text-shadow:2px 0 #081726,-2px 0 #081726,0 2px #081726,0 -2px #081726,2px 2px #081726,-2px -2px #081726,2px -2px #081726,-2px 2px #081726,0 4px 3px #081726}
+#rede b{display:block;font-size:.72em;color:#fff}
+#blende{position:absolute;inset:0;background:#081726;opacity:0;pointer-events:none;transition:opacity .24s}#blende.zu{opacity:1}
+.rand{position:absolute;top:44%;width:44px;padding:8px;background:#08172699;z-index:2}#li{left:0;border-radius:0 12px 12px 0}#re{right:0;border-radius:12px 0 0 12px}
+svg{display:block}.rand svg,.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#leiste{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));display:flex;gap:6px;z-index:4}
+#leiste button{background:#081726cc;padding:6px 12px}#leiste .ic{padding:6px 9px}#b-zeigen[aria-pressed=true]{background:#ffd84a;color:#0c2136}
+#b-ton[aria-pressed=true] .aus,#b-ton[aria-pressed=false] .welle{display:none}
+#skip{position:absolute;right:8px;bottom:8px;background:#081726cc;font-size:14px;z-index:4}
+#karte{position:absolute;inset:0;z-index:5;background:#e2553d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#karte h2{font-size:clamp(28px,5.5vw,52px);text-wrap:balance}#karte p{margin:0 0 8px;font-size:20px;color:#ffe28a}
+#tafel{flex:1;width:100%;max-width:1500px;min-height:0;padding:0 max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.1fr);gap:8px 14px}
+#satz{grid-column:1/-1;margin:0;padding:8px 4px 0;text-align:center;font-size:17px;min-height:32px;color:#7fe3ff}
+#verben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:6px;max-height:190px}
+#verben button{background:#155a7a;color:#a8f08a;font-size:clamp(16px,1.7vw,24px);font-weight:800;padding:4px;box-shadow:inset 0 -4px #0d3d55}
+#verben button[aria-pressed=true]{background:#a8f08a;color:#0c2136;box-shadow:none}
+#inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));grid-auto-rows:minmax(56px,84px);gap:6px;overflow-y:auto;max-height:190px;background:#0a2a40;border-radius:9px;padding:6px}
+#inv button{background:#17506c;padding:4px;display:grid;place-items:center}#inv svg{width:44px;height:44px}#inv button[aria-pressed=true]{background:#ffd84a}
+#wahl{display:none;grid-row:1/-1;grid-column:1/-1;overflow-y:auto;padding-top:10px;gap:6px;align-content:start}
+.waehlen #wahl{display:grid}.waehlen #satz,.waehlen #verben,.waehlen #inv{display:none}
+#wahl button{text-align:left;background:#155a7a;color:#ffd84a;font-size:17px;padding:9px 14px}
+.szene #verben,.szene #inv{opacity:.35;pointer-events:none}
+@media(hover:hover){#verben button:hover,#wahl button:hover{background:#1f7a9e}#verben button[aria-pressed=true]:hover{background:#a8f08a}}
+@media(max-width:600px){#tafel{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}#inv{max-height:none;align-content:start}#verben{max-height:none}}
+.quer #spiel{flex-direction:row}.quer #tafel{height:100%;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);padding-top:4px;gap:5px}.quer #verben{grid-template-columns:repeat(2,minmax(0,1fr))}.quer #inv{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));grid-auto-rows:50px;max-height:none}.quer #satz{font-size:14px;min-height:42px}.quer #verben button{font-size:15px}
+/* Figuren */
+.geht .l1,.geht .a2{animation:schwing .46s infinite alternate ease-in-out}.geht .l2,.geht .a1{animation:schwing .46s infinite alternate-reverse ease-in-out}
+.l1,.l2,.a1,.a2{transform-origin:0 0}
+@keyframes schwing{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}
+.geht .fig{animation:hopp .23s infinite alternate ease-out}@keyframes hopp{to{transform:translateY(-4px)}}
+.mA,.mB,.mC{opacity:0}.redet .m0{opacity:0}.redet .mB{opacity:1}
+.redet .mA{animation:rA .72s infinite step-end}.redet .mB{animation:rB .72s infinite step-end}.redet .mC{animation:rC .72s infinite step-end}
+@keyframes rA{0%{opacity:1}20%{opacity:0}55%{opacity:1}72%{opacity:0}}@keyframes rB{0%{opacity:0}20%{opacity:1}38%{opacity:0}72%{opacity:1}88%{opacity:0}}@keyframes rC{0%{opacity:0}38%{opacity:1}55%{opacity:0}88%{opacity:1}}
+.redet .kopf{animation:nick .3s infinite alternate ease-in-out;transform-origin:0 -140px}@keyframes nick{to{transform:rotate(3deg)}}
+.redet .foto{animation:hopp .16s infinite alternate}
+.foto .rede,.foto .geh,.redet .foto.r .steh,.geht .foto.g .steh{display:none}.redet .foto .rede,.geht .foto .geh{display:inline}
+.auge{transform-box:fill-box;transform-origin:center;animation:blinzel 4.3s infinite}@keyframes blinzel{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.wackelt{animation:wack .12s 5 alternate}@keyframes wack{from{translate:-7px}to{translate:7px}}
+#zug{transition:transform 2.2s cubic-bezier(.6,0,.9,.6)}#zug.ab,#zug.weg{transform:translateX(1100px)}#zug.weg{transition:none}
+.blink{animation:blink .3s infinite alternate}@keyframes blink{to{opacity:.3}}
+.koffer{animation:band 9s infinite linear alternate}@keyframes band{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.schwankt #szene,.schwankt #hinten{animation:schwank 4s infinite alternate ease-in-out;transform-origin:50% 100%}@keyframes schwank{from{rotate:calc(var(--sw)*-1)}to{rotate:var(--sw)}}
+/* Titel, Dialoge */
+#titel{position:fixed;inset:0;z-index:20;background:#1f7fb8;overflow-y:auto}#titelbild{position:fixed;inset:0}#titelbild svg{width:100%;height:100%}
+#titeltext{position:relative;padding:max(5vh,20px) 16px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100%}
+h1{font-size:clamp(46px,9vw,104px);color:#fff3dc;transform:rotate(-3deg);text-shadow:0 5px #0c2136,3px 0 #0c2136,-3px 0 #0c2136,0 -3px #0c2136}
+h1 span{display:block;font-size:.46em;color:#ffd84a;text-shadow:0 3px #0c2136,2px 0 #0c2136,-2px 0 #0c2136,0 -2px #0c2136}
+.knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.knoepfe button,.dlg button,#nochmal{background:#0c2136;font-size:18px;font-weight:800;padding:10px 20px}#neu,#weiter{background:#ffd84a;color:#0c2136}#weiter~#neu{}
+#titeltext>p{margin:auto 0 0;background:#0c2136;padding:4px 12px;border-radius:7px;font-size:14px}
+.kap{display:grid;gap:6px;width:min(420px,100%);margin-top:12px}.kap button{background:#0c2136ee;text-align:left;font-size:16px;font-weight:600;padding:8px 14px}#titeltext #version{margin-top:auto}#titeltext #farbtipp{margin:0;max-width:34em;font-size:13px;line-height:1.25}.tanzt .fig{animation:tanzen .52s infinite alternate ease-in-out}@keyframes tanzen{from{transform:translate(-7px,0) rotate(-4deg)}50%{transform:translate(0,-10px)}to{transform:translate(7px,0) rotate(4deg)}}.tanzt .a1{animation:armhoch .52s infinite alternate ease-in-out}.tanzt .a2{animation:armvor .52s infinite alternate-reverse ease-in-out}@keyframes armhoch{from{transform:rotate(158deg)}to{transform:rotate(95deg)}}@keyframes armvor{from{transform:rotate(-158deg)}to{transform:rotate(-95deg)}}.tanzt .l1{animation:schwing .52s infinite alternate}.tanzt .l2{animation:schwing .52s infinite alternate-reverse}.walzer .fig{animation:walzer 1.2s infinite alternate ease-in-out}@keyframes walzer{from{transform:translateX(-9px) rotate(-3deg)}to{transform:translateX(9px) rotate(3deg)}}.tanzt .a1,.tanzt .a2{transform-origin:0 0}.walzer .a1,.walzer .a2{transform:rotate(-72deg)}.faellt .fig{transform:translate(0,-14px) rotate(-84deg);transition:transform .25s}.schunkelt .fig{animation:walzer .5s infinite alternate ease-in-out}.schunkelt .a2{transform:rotate(-140deg)}.qualm{animation:qualm 1.6s infinite linear}@keyframes qualm{from{translate:0 4px;opacity:.8}to{translate:3px -14px;opacity:0}}.wasserfall path{animation:nass .4s infinite linear}@keyframes nass{to{stroke-dashoffset:-23}}.lichter{animation:lichter 3s infinite alternate ease-in-out}@keyframes lichter{from{transform:translate(-26px,-4px)}to{transform:translate(26px,6px)}}.kap h4{margin:8px 0 0;font:400 19px/1.2 "Titan One",Grandstander,sans-serif;color:#fff3dc;text-align:left;text-shadow:0 2px #0c2136}.kap h4.bald{opacity:.85;margin-top:14px}.kap h4 em{font:600 13px Grandstander,sans-serif;background:#ffd84a;color:#0c2136;border-radius:6px;padding:2px 8px;margin-left:10px;text-shadow:none;white-space:nowrap}.kap b{color:#ffd84a;margin-right:12px}
+.dlg{position:fixed;inset:0;z-index:30;background:#081726cc;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.dlg>div{background:#e2553d;border-radius:14px;padding:22px;width:min(460px,100%)}.dlg h2{font-size:28px}.dlg h3{margin-top:18px;font-size:20px}.dlg p{font-size:17px}.dlg button{margin:12px 8px 0 0}.dlg .kap button{margin:0;font-size:16px}
+#abspann{position:fixed;inset:0;z-index:25;background:#0c2136;display:grid;place-items:center;text-align:center;padding:20px}#abspann h2{font-size:clamp(38px,8vw,76px);color:#ffd84a}#abspann p{font-size:18px;max-width:34em}#nochmal{background:#ffd84a;color:#0c2136}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+.spr{display:inline-flex;gap:6px;margin-top:14px}.spr button{background:#0c2136;font-size:16px;padding:8px 16px;margin:0!important}.spr button[aria-pressed=true]{background:#7fe3ff;color:#0c2136}
+#titeltext .spr{margin-top:12px}
+@media(max-width:420px){#leiste{gap:4px}#leiste button{padding:6px 9px}#leiste .ic{padding:6px 7px}}
+
+/* Reise-Bewegungen: Landschaft am Fenster, Wellen, springende Delfine */
+.zieht{animation:zieht 7s infinite linear}@keyframes zieht{from{transform:translateX(0)}to{transform:translateX(-960px)}}
+.woge{animation:woge 3.2s infinite alternate ease-in-out}.woge.b{animation-duration:4.1s;animation-direction:alternate-reverse}@keyframes woge{from{transform:translate(-14px,4px)}to{transform:translate(14px,-5px)}}
+.delfin{animation:delfin 2.6s infinite ease-in-out}.delfin.b{animation-delay:-1.3s}@keyframes delfin{0%{transform:translate(-70px,70px) rotate(-42deg)}50%{transform:translate(0,-46px) rotate(4deg)}100%{transform:translate(70px,70px) rotate(48deg)}}
+.regen{animation:regen .5s infinite linear}@keyframes regen{from{transform:translate(12px,-44px)}to{transform:translate(0,0)}}
+.funkelt{animation:blink .7s infinite alternate}
+#titeltext #welt{margin:0 0 6px;background:#ffcf3d;color:#1d1420;font-size:clamp(17px,2.6vw,26px);font-weight:800;padding:5px 18px;transform:rotate(-1.5deg)}
