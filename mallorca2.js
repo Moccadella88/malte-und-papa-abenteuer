@@ -200,7 +200,7 @@ REDE[8]=f=>S_().scene==='hotelzi'?RAEUME.hotelzi.wecken8():D({promenade:`papa: M
 GIB[8]={ingwer:async()=>{const f=F();drop('ingwer');f.kek=1;sfx('schluck');await D(`papa: Hier. Ingwerkekse. Langsam kauen.
    malte: *knusper* ... Schmeckt wie ein Keks, der sauer auf mich ist.
    papa: Und? Besser?
-   malte: Ein bisschen. Von dunkelgrün zu hellgrün.
+   malte: Ein bisschen. Von voll schlecht zu halb schlecht.
    papa: Jetzt noch auf den Horizont schauen. Der wackelt nicht.`)}};
 SELBST.tickets='Ich fächle mir Luft zu. Um sechs Uhr morgens. Was mache ich hier eigentlich?';
 SELBST.ingwer='Mein Magen sagt ja. Mein Herz sagt: Die sind für Malte.';
@@ -236,9 +236,9 @@ RAEUME.steg={musik:2,walk:[60,900,352,388],cast:S=>[{id:'carmen',x:500,y:356,dir
      malte: Los geht's! Das wird VOLL ...`);sfx('auto');await card(0,'Zehn Minuten später');const f=F();f.uebel=1;f.liegtm=50;S_().ctrl='papa';return go('boot',620,366,-1)}}}]};
 RAEUME.boot={musik:2,walk:[60,890,350,388],schaukel:S=>S.f.stopp?.2:1.3,
  cast:S=>S.f.liegtm&&S.ctrl==='papa'?[{id:'malte',x:470,y:328,dir:1}]:[],
- async enter(){const f=F();if(!f.i4){f.i4=1;return D(`malte: ... voll SCHLECHT. Uuuuh.
-    papa: Oh je. Du bist ja grün wie dein Dino.
-    malte: Papa ... kann man das Meer kurz ausmachen?`)}
+ async enter(){const f=F();if(!f.i4){f.i4=1;await D(`malte: ... voll SCHLECHT. Uuuuh.
+    papa: Oh je. Da geht wohl die Welle mit dir durch.
+    malte: Mir ist so schlecht. Ich will einfach nur schlafen. Kann man das Meer kurz ausmachen?`);f.augenzu=1;return}
   if(f.zurueck)return D(`carmen: Weiter geht's! Festhalten!
     malte: Oh nein. Es geht wieder los. Ich leg mich lieber gleich hin.`,{carmen:'Kapitänin Carmen'})},
  hs:[
@@ -248,7 +248,7 @@ RAEUME.boot={musik:2,walk:[60,890,350,388],schaukel:S=>S.f.stopp?.2:1.3,
   {id:'bankm',n:'Bank',if:S=>S.ctrl==='malte',r:[140,206,430,120],at:[600,364],dir:-1,d:'use',look:'Die Bank. Meine neue Bestie. Sorry, Zoe.',...alle(()=>F().zurueck?RAEUME.boot.hinlegen():D(`malte: Jetzt hinlegen? Es gibt DELFINE!`))},
   {id:'zumdeck',n:'Zum Deck',r:[798,56,126,246],at:[840,364],dir:1,d:'use',exit:1,look:'Die Treppe zum Deck.',use:()=>F().zurueck?D(`malte: Lieber nicht. Meine Beine sind Wackelpudding.`):F().stopp?(S_().ctrl='malte',go('deck',180,364,1)):D(`papa: Erst muss es Malte besser gehen.`)}],
  async horizont(){const f=F();if(S_().ctrl==='malte')return D(`malte: Der Horizont hält still. Wenigstens einer.`);if(f.stopp)return D(`papa: Wir haben angehalten! Ab aufs Deck!`);if(!f.kek)return D(`papa: Der Horizont hilft gegen Seekrankheit. Aber erst braucht Malte etwas im Bauch. In der Vorratskiste ist vielleicht was.`);
-  await D(`papa: Schau mal raus, Malte. Ganz weit hinten, zum Horizont.`);await wahlbis(['Und jetzt an Mayonnaise denken.','Und jetzt ganz tief einatmen.','Und jetzt im Kreis drehen.'],[`malte: PAPA!!! Uuuuuh ...`,`malte: Einatmen ... ausatmen ... Okay. Das hilft echt.`,`malte: Mir dreht sich schon ALLES!`],1);await wait(400);f.stopp=1;f.uebel=0;f.liegtm=0;redraw();Spiel.schaukel(.2);sfx('gong');put('malte',470,362,1);Spiel.recast();return D(`carmen: Motor aus! Alle Mann an Deck! Ich habe eine FLOSSE gesehen!
+  await D(`papa: Schau mal raus, Malte. Ganz weit hinten, zum Horizont.`);f.augenzu=0;Spiel.recast();await wahlbis(['Und jetzt an Mayonnaise denken.','Und jetzt ganz tief einatmen.','Und jetzt im Kreis drehen.'],[`malte: PAPA!!! Uuuuuh ...`,`malte: Einatmen ... ausatmen ... Okay. Das hilft echt.`,`malte: Mir dreht sich schon ALLES!`],1);await wait(400);f.stopp=1;f.uebel=0;f.liegtm=0;redraw();Spiel.schaukel(.2);sfx('gong');put('malte',470,362,1);Spiel.recast();return D(`carmen: Motor aus! Alle Mann an Deck! Ich habe eine FLOSSE gesehen!
    malte: EINE FLOSSE?! Mir geht es gut! Mir geht es SUPER!
    papa: Eine Wunderheilung.`,{carmen:'Kapitänin Carmen'})},
  async hinlegen(){const f=F();await D(`malte: Ich leg mich wieder hin.`);f.liegtm=50;f.uebel=1;f.augenzu=1;S_().ctrl='papa';S_().pos={x:620,y:364,dir:-1};Spiel.recast(true);await D(`papa: Und? Hat es sich gelohnt?

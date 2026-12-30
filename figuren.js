@@ -62,7 +62,7 @@ const KLEID={
  malte:S=>{const o={};if(S.ch>4&&S.ch<10)Object.assign(o,{sneaker:0,sohle:'#2f9c5a',schuh:'#1f6b3f'});
   if(S.scene==='wasser')Object.assign(o,{barfuss:1,oben:'#1fa0b8',unten:'#ff8a3a',extra:'<path d="M-22 -104Q2 -96 25 -104" fill="none" stroke="#c4ff5e" stroke-width="5"/>'});
   if(S.scene==='strand')o.barfuss=S.f.barfuss?1:0;
-  if(S.ch===8&&S.f.uebel)Object.assign(o,{haut:'#c4d2a0',lippe:'#8a9a6a',lacht:0});
+  if(S.ch===8&&S.f.uebel)Object.assign(o,{lacht:0});
   if(S.f.liegtm)Object.assign(o,{liegt:S.f.liegtm>1?S.f.liegtm:1,schlaeft:S.f.augenzu?1:0});
   if(val2(S,'sitz'))o.sitzt=1;
   if(S.f.biglu)o.vorn=BIGLU(8,-88,1.05);return o},
