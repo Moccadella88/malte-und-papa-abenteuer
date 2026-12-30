@@ -16,7 +16,11 @@ const L=[
 (async()=>{const b=await chromium.launch(),c=await b.newContext(V),p=await c.newPage();await p.addInitScript(l=>{if(!localStorage.getItem('malte-papa-1l'))localStorage.setItem('malte-papa-1l',l)},lang);const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));
  await p.goto('http://127.0.0.1:8123/index.html');await p.waitForTimeout(900);const shot=n=>p.screenshot({path:`tests/bilder/${mode}-${lang}-${nur}-${n}.png`});await shot('00titel');
  const tap=(x,y)=>V.hasTouch?p.touchscreen.tap(x,y):p.mouse.click(x,y), click=s=>V.hasTouch?p.tap(s,{timeout:6000}):p.click(s,{timeout:6000});
- await click('#neu');await p.waitForTimeout(500);await shot('01karte');await p.waitForTimeout(3200);await shot('02rede');
+ await click('#neu');await p.waitForTimeout(500);await shot('01karte');
+ // Karte und Sätze müssen warten, bis jemand tippt
+ const rede=()=>p.evaluate(()=>document.querySelector('#karte').hidden?document.querySelector('#rede').hidden?'':document.querySelector('#rede').textContent:'KARTE');
+ await p.waitForTimeout(4000);if(await rede()!=='KARTE')throw Error('Karte wartet nicht');await tap(V.viewport.width/3,120);await p.waitForFunction(()=>!document.querySelector('#rede').hidden,null,{timeout:8000});await shot('02rede');
+ const satz1=await rede();await p.waitForTimeout(7000);if(await rede()!==satz1)throw Error('Satz wartet nicht');await tap(V.viewport.width/3,120);await p.waitForTimeout(900);if(await rede()===satz1)throw Error('Tippen blättert nicht');
  const frei=async(cs=[])=>{for(let i=0;i<900;i++){const s=await p.evaluate(()=>({b:Spiel.test.busy(),w:Spiel.test.wahl(),e:!document.querySelector('#abspann').hidden,wv:[...document.querySelectorAll('#wahl button')].map(x=>x.dataset.v)}));
    if(s.e)return 'ende';if(s.w&&s.wv.length){const v=cs.shift();if(v==null)throw Error('Unerwartete Wahl '+s.wv);await p.evaluate(v=>{const x=[...document.querySelectorAll('#wahl button')].find(b=>b.dataset.v===v);if(!x)throw Error('fehlt '+v);x.scrollIntoView();x.click()},v)}
    else if(s.b)await p.evaluate(()=>Spiel.test.skip());else return;await p.waitForTimeout(25)}throw Error('hängt')};

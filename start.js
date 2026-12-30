@@ -9,6 +9,6 @@ document.querySelector('#titelbild').innerHTML=`<svg viewBox="0 0 960 600" prese
  +`<g transform="translate(640 560)">${kofferD(0,0,'#e2553d',1.15)}</g>`
  +`<g transform="translate(556 566) scale(1.2)">${dummy({...FIGUREN.papa,id:'papa'})}</g><g transform="translate(436 572) scale(${1.2*(FIGUREN.malte.h||1)})">${dummy({...FIGUREN.malte,id:'malte'})}</g></svg>`;
 /* Welche Fassung läuft hier? Auf GitHub Pages die Spielversion, sonst die Demo. */
-const NUMMER='1.0',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
+const NUMMER='1.1',live=/\.github\.io$/.test(location.hostname),ver=document.querySelector('#version');
 ver.innerHTML='<span></span> '+NUMMER;document.querySelector('#farbtipp').hidden=!/SamsungBrowser/.test(navigator.userAgent);ver.firstChild.dataset.de=live?'Spielversion':'Demoversion';
 Spiel.init();

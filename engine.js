@@ -72,18 +72,22 @@ function kamera(){let c=manual;if(c==null){const a=acts[focus]||me();c=a?a.x-vis
 (function tick(){if(S&&!titel)kamera();requestAnimationFrame(tick)})();
 
 /* ---------- Sprache ---------- */
+/* Nichts läuft von allein weiter: Jeder Satz und jede Kapitelkarte wartet auf Tippen, Klick, Leertaste oder Enter. */
+const pfeil=()=>{const i=document.createElement('i');i.className='pfeil';i.setAttribute('aria-hidden','true');return i};
+const weiterklick=async()=>{if(!fast)await new Promise(z=>skipSay=z);skipSay=null};
 async function say(id,text,namen={}){id=id==='ich'?S.ctrl:id;const o=FIGUREN[id],a=acts[id];if(fast)return wait(0);
  focus=a?id:null;manual=null;talkEl.dataset.id=id;talkEl.style.color=o.farbe;talkEl.replaceChildren();
  if(!a){const b=document.createElement('b');b.textContent=tr(namen[id]||o.name);talkEl.append(b)}
- text=tr(text);talkEl.append(text);talkEl.hidden=false;a?.el.classList.add('redet');kamera();
- const r=run;await Promise.race([sleep(Math.max(1500,700+text.length*62)),new Promise(z=>skipSay=z)]);skipSay=null;
+ text=tr(text);talkEl.append(text,pfeil());talkEl.hidden=false;a?.el.classList.add('redet');kamera();
+ const r=run,mundzu=setTimeout(()=>a?.el.classList.remove('redet'),Math.max(1200,400+text.length*62));await weiterklick();clearTimeout(mundzu);
  a?.el.classList.remove('redet');if(r===run)talkEl.hidden=true;await guard(Promise.resolve());if(!fast)await wait(90)}
 async function D(t,namen){for(const z of t.split('\n')){const m=z.trim().match(/^(\w+):\s*(.+)$/);if(m)await say(m[1],m[2],namen)}}
 function choose(o){fast=false;const l=o.map((x,i)=>Array.isArray(x)?x:[x,i]);
  return guard(new Promise(res=>{wahl=true;ui();const w=$('#wahl');w.replaceChildren(...l.map(([t,v])=>{const b=document.createElement('button');b.textContent=tr(t);b.dataset.de=t;b.dataset.v=v;b.onclick=async()=>{wahl=null;w.replaceChildren();ui();const r=run;if(!/^[\d(]/.test(t)&&!t.startsWith('"'))await say('ich',t);if(r===run)res(v)};return b}));w.scrollTop=0}))}
 const storyVon=n=>STORYS.find(s=>s.von&&n>=s.von&&n<=s.bis);
 async function card(n,text){const k=$('#karte');k.replaceChildren();const h=document.createElement('h2');if(n){const p=document.createElement('p');p.textContent=`${tr(storyVon(n).t)} · ${tr('Kapitel')} ${n-storyVon(n).von+1}`;k.append(p);h.textContent=tr(KAPITEL[n-1].t)}else h.textContent=tr(text);k.append(h);
- k.hidden=false;const r=run;await Promise.race([sleep(fast?0:2300),new Promise(z=>skipSay=z)]);skipSay=null;if(r===run)k.hidden=true;await guard(Promise.resolve())}
+ const w=document.createElement('span');w.className='weiter';w.append(tr('Weiter'),pfeil());k.append(w);
+ k.hidden=false;const r=run;await weiterklick();if(r===run)k.hidden=true;await guard(Promise.resolve())}
 
 /* ---------- Ablauf ---------- */
 async function script(fn){if(busy)return;const r=++run;busy=true;moveTok++;ui();
@@ -149,14 +153,15 @@ VERBEN.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=
 let ptr=null;
 const welt=e=>{const b=view.getBoundingClientRect();return[(e.clientX-b.left)/scale+cam,(e.clientY-b.top)/scale]};
 view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ptr={x:e.clientX,c:cam,zog:false,id:e.pointerId}});
+/* Beim Reden zählt auch ein Tipp auf die Leiste unten */
+$('#tafel').addEventListener('pointerdown',e=>{if(skipSay)ptr={x:e.clientX,c:cam,zog:false,unten:true,id:e.pointerId}});
 addEventListener('pointermove',e=>{if(titel)return;if(ptr&&ptr.id===e.pointerId){const d=e.clientX-ptr.x;if(Math.abs(d)>12&&vis<W-5)ptr.zog=true;if(ptr.zog&&!busy)manual=Math.max(0,Math.min(W-vis,ptr.c-d/scale));return}
  if(e.pointerType==='mouse'&&!busy&&S){const drin=e.target.closest('#view'),h=drin&&treffer(...welt(e));view.style.cursor=h?'pointer':'crosshair';if(h!==hover){hover=h;if(h)satz.textContent=satzText(h);else ui()}}});
 addEventListener('pointercancel',()=>ptr=null);
-addEventListener('pointerup',e=>{const p=ptr;ptr=null;if(!p||p.zog||titel||!S)return;if(skipSay)return skipSay();if(busy)return;
+addEventListener('pointerup',e=>{const p=ptr;ptr=null;if(!p||titel||!S)return;if(skipSay)return skipSay();if(p.zog||p.unten||busy)return;
  const[x,y]=welt(e),h=treffer(x,y);if(h)return tun(h);if(y>280){const t=++moveTok;if(!verb&&!item||y>330)spieler(x,y).then(()=>{if(t===moveTok&&!busy){const a=me();S.pos={x:a.x,y:a.y,dir:a.dir};save()}})}
  verb=null;item=null;ui()});
 view.addEventListener('contextmenu',e=>{e.preventDefault();if(busy||titel)return;const h=treffer(...welt(e));if(h){verb='look';item=null;tun(h)}});
-$('#karte').onclick=()=>skipSay?.();
 const seite=d=>{manual=Math.max(0,Math.min(W-vis,(manual??cam)+d*vis*.6))};$('#li').onclick=()=>seite(-1);$('#re').onclick=()=>seite(1);
 const ueberspringen=()=>{if(busy&&!wahl){fast=true;skipSay?.()}};$('#skip').onclick=ueberspringen;
 $('#b-zeigen').onclick=()=>{zeigen=!zeigen;$('#b-zeigen').setAttribute('aria-pressed',!!zeigen);marken()};
@@ -165,7 +170,7 @@ $('#mehr').onclick=()=>{stufe=1;$('#tipptext').hidden=false;$('#mehr').hidden=tr
 $('#b-menue').onclick=()=>{kapitelListe('#kapitel2');dialog('#menue',true)};
 document.querySelectorAll('[data-zu]').forEach(b=>b.onclick=()=>dialog());
 $('#zumtitel').onclick=()=>{dialog();zeigTitel()};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.dlg:not([hidden])'))dialog();else ueberspringen()}else if(e.key==='.'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();skipSay?.()}else if(e.key==='f'||e.key==='F')vollbild();else if(!busy&&!titel&&/^[1-6]$/.test(e.key)){$('#verben').children[e.key-1].click()}else if(wahl&&/^[1-9]$/.test(e.key))$('#wahl').children[e.key-1]?.click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.dlg:not([hidden])'))dialog();else ueberspringen()}else if(skipSay&&!titel&&!e.repeat&&!document.querySelector('.dlg:not([hidden])')&&/^([. ]|Enter)$/.test(e.key)&&!e.target.closest?.('#skip,#leiste')){e.preventDefault();skipSay()}else if(e.key==='f'||e.key==='F')vollbild();else if(!busy&&!titel&&/^[1-6]$/.test(e.key)){$('#verben').children[e.key-1].click()}else if(wahl&&/^[1-9]$/.test(e.key))$('#wahl').children[e.key-1]?.click()});
 
 /* ---------- Sprache und Vollbild ---------- */
 function setzeSprache(l){sprache=l;try{localStorage.setItem(KEY+'l',l)}catch{}document.documentElement.lang=l;
@@ -181,8 +186,8 @@ for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 /* ---------- Titel ---------- */
 function kapitelListe(ziel){$(ziel).replaceChildren(...STORYS.flatMap((s,n)=>{const h=document.createElement('h4');h.append(tr(s.t));if(!s.von){const e=document.createElement('em');e.append(tr('Bald'));h.append(e);h.className='bald';return[h]}
  return[h,...KAPITEL.slice(s.von-1,s.bis).map((k,i)=>{const b=document.createElement('button');b.dataset.kap=s.von+i;b.innerHTML=`<b>${i+1}</b>`;b.append(tr(k.t));b.onclick=()=>starte(()=>kapitel(s.von+i));return b})]}))}
-function starte(fn){dialog();titel=false;$('#titel').hidden=true;$('#abspann').hidden=true;run++;busy=false;wahl=null;fast=false;$('#wahl').replaceChildren();$('#karte').hidden=true;talkEl.hidden=true;verb=item=null;tonAn();layout();script(fn)}
-function zeigTitel(){run++;busy=false;wahl=null;fast=false;talkEl.hidden=true;$('#karte').hidden=true;$('#abspann').hidden=true;titel=true;$('#titel').hidden=false;$('#weiter').hidden=!load();$('#kap').hidden=true;musik(0)}
+function starte(fn){dialog();titel=false;$('#titel').hidden=true;$('#abspann').hidden=true;run++;busy=false;wahl=skipSay=null;fast=false;$('#wahl').replaceChildren();$('#karte').hidden=true;talkEl.hidden=true;verb=item=null;tonAn();layout();script(fn)}
+function zeigTitel(){run++;busy=false;wahl=skipSay=null;fast=false;talkEl.hidden=true;$('#karte').hidden=true;$('#abspann').hidden=true;titel=true;$('#titel').hidden=false;$('#weiter').hidden=!load();$('#kap').hidden=true;musik(0)}
 $('#neu').onclick=()=>starte(()=>kapitel(STORYS[0].von));
 $('#weiter').onclick=()=>{const s=load();if(!s)return;starte(()=>{Object.values(acts).forEach(a=>a.el.remove());acts={};if(s.v!==2){S=s;return kapitel(s.ch)}S=s;return go(S.scene,S.pos.x,S.pos.y,S.pos.dir)})};
 $('#kapbtn').onclick=()=>{$('#kap').hidden=!$('#kap').hidden;kapitelListe('#kap')};

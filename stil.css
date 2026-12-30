@@ -15,6 +15,8 @@ h1,h2,h3{font-family:"Titan One",Grandstander,sans-serif;font-weight:400;margin:
 #marken span{position:absolute;transform:translate(-50%,-50%);background:#fff3dc;color:#0c2136;font-size:13px;line-height:1.1;padding:4px 7px;border-radius:6px;max-width:112px;text-align:center}
 #rede{position:absolute;left:0;top:0;margin:0;max-width:min(430px,88%);width:max-content;text-align:center;font-size:var(--fs);font-weight:800;line-height:1.16;pointer-events:none;z-index:3;text-wrap:balance;
  text-shadow:2px 0 #081726,-2px 0 #081726,0 2px #081726,0 -2px #081726,2px 2px #081726,-2px -2px #081726,2px -2px #081726,-2px 2px #081726,0 4px 3px #081726}
+#rede .pfeil,#karte .pfeil{display:inline-block;width:0;height:0;border:.36em solid transparent;border-top:.5em solid #ffd84a;border-bottom:0;margin-left:.45em;vertical-align:.02em;filter:drop-shadow(0 0 1px #081726) drop-shadow(0 1px 1px #081726);animation:pfeil .8s infinite alternate ease-in-out}@keyframes pfeil{to{transform:translateY(.22em)}}
+#karte{cursor:pointer}#karte .weiter{margin-top:22px;font-size:20px;font-weight:800;color:#fff3dc}
 #rede b{display:block;font-size:.72em;color:#fff}
 #blende{position:absolute;inset:0;background:#081726;opacity:0;pointer-events:none;transition:opacity .24s}#blende.zu{opacity:1}
 .rand{position:absolute;top:44%;width:44px;padding:8px;background:#08172699;z-index:2}#li{left:0;border-radius:0 12px 12px 0}#re{right:0;border-radius:12px 0 0 12px}
